@@ -12,6 +12,8 @@ public class HashTable<K, V> implements MyMap<K, V> {
   /**
    * Instantiates a new Hash table.
    *
+   * Example: new HashTable(organizedTable, activeElements) -> HashTable
+   *
    * @param table the table, preorganized
    * @param size  the active elements
    */
@@ -22,6 +24,8 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Instantiates a new empty Hash table.
+   *
+   * Example: new HashTable() -> empty table
    */
   private HashTable() {
     this.table = buildArray(DEFAULT_TABLE_SIZE);
@@ -30,6 +34,8 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Empty table hash table.
+   *
+   * Example: HashTable.emptyTable() -> new HashTable<K, V>
    *
    * @param <K> the type parameter
    * @param <V> the type parameter
@@ -41,6 +47,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Create an array of <K, V> type
+   *
+   * Example: buildArray(10) -> HashNode<K, V>[]
+   *
    * @param size the length of the array
    * @return the built array
    */
@@ -51,6 +60,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Get an item from the Map
+   *
+   * Example: getItem("Meaning of life") -> 42
+   *
    * @param key the key of the element
    * @return the value related to the key
    * @throws IllegalArgumentException if the key does not exist
@@ -69,6 +81,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Set a key value pair
+   *
+   * Example: setItem("Meaning of life",  42) -> void
+   *
    * @param key the key
    * @param value the value
    */
@@ -98,6 +113,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Removes a key value pair, returning the removed value
+   *
+   * Example: removeItem("The Meaning of Life") -> void
+   *
    * @param key the key to remove
    * @return the removed value
    */
@@ -113,6 +131,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Check if a key already exists
+   *
+   * Example: contains("The meaning of life") -> true
+   *
    * @param key the key to check
    * @return true if the element exists in the table
    */
@@ -123,6 +144,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Get the number of elements in the Map
+   *
+   * Example: size() -> 10
+   *
    * @return the number of elements in the Map
    */
   @Override
@@ -132,6 +156,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Get a Linked List of all the items in the Map
+   *
+   * Example: entries() ->  HashNode<K, V> || null (depending on if the map has elements)
+   *
    * @return a Linked List of all the items in the Map
    */
   @Override
@@ -145,6 +172,9 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Throw an IllegalArgumentException
+   *
+   * Example: throwException("BAD BAD BAD!")
+   *
    * @param msg specify a message
    */
   private void throwException(String msg) {
@@ -153,6 +183,7 @@ public class HashTable<K, V> implements MyMap<K, V> {
 
   /**
    * Checks if a linked list matches a specific key
+   * Example: match(linkedList, 42)
    * @param li the linked list
    * @param key the key to match
    * @return the matching node
