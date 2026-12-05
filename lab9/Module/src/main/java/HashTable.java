@@ -1,6 +1,7 @@
-/*     TODO
-Name: Grayson A.
-Design Recipe and Data Definition of Class
+/**
+ * Name: Grayson A.
+ * Data definition: k --> key, v --> value created to the key
+ * Purpose: Hold key-value pair data in a map, enabling closer to o(1) search and insert time
 */
 public class HashTable<K, V> implements MyMap<K, V> {
 
@@ -97,6 +98,7 @@ public class HashTable<K, V> implements MyMap<K, V> {
       do {
           setItem(active.key(), active.value());
           active = active.rest();
+          size--;
       } while (active != null);
     }
 
@@ -164,8 +166,8 @@ public class HashTable<K, V> implements MyMap<K, V> {
   @Override
   public HashNode<K, V> entries() {
     HashNode<K, V> all = null;
-    for (int i = 1; i < table.length; i++) {
-      if(table[i] != null) all = HashNode.concat(all, table[i]);
+    for (HashNode<K, V> kvHashNode : table) {
+        if (kvHashNode != null) all = HashNode.concat(all, kvHashNode);
     }
     return all;
   }
