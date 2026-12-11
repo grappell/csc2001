@@ -18,7 +18,7 @@ public class Sapling extends Plant {
 
     @Override
     public void executeActivity(WorldModel world, ImageStore imageStore, EventScheduler scheduler) {
-        this.increaseHealth();
+        if(!world.hasEntityWithin(this.getPosition(), Gas.class, Gas.GAS_EFFECT_RADIUS)) this.increaseHealth();
         if (!this.transform(world, scheduler, imageStore)) {
             scheduler.scheduleEvent(this, new Activity(this, world, imageStore), this.getActionPeriod());
         }

@@ -164,6 +164,21 @@ public final class WorldModel {
         }
     }
 
+    public static void parseGas(WorldModel world, String[] properties, Point pt, String id, ImageStore imageStore) {
+        if (properties.length == Gas.GAS_NUM_PROPERTIES) {
+            Gas gas = new Gas(id, pt, imageStore.getImageList(Gas.GAS_KEY));
+            world.tryAddEntity(gas);
+        } else {
+            throw new IllegalArgumentException(
+                String.format(
+                    "%s requires %d properties when parsing",
+                    Gas.GAS_KEY,
+                    Gas.GAS_NUM_PROPERTIES
+                )
+            );
+        }
+    }
+
     public Optional<PImage> getBackgroundImage(Point pos) {
         if (withinBounds(pos)) {
             return Optional.of(getBackgroundCell(pos).getCurrentImage());
@@ -198,6 +213,7 @@ public final class WorldModel {
                 case Tree.TREE_KEY -> parseTree(this, properties, pt, id, imageStore);
                 case Sapling.SAPLING_KEY -> parseSapling(this, properties, pt, id, imageStore);
                 case Stump.STUMP_KEY -> parseStump(this, properties, pt, id, imageStore);
+                case Gas.GAS_KEY -> parseGas(this, properties, pt, id, imageStore);
                 default -> throw new IllegalArgumentException("Entity key is unknown");
             }
         }else{
@@ -323,6 +339,17 @@ public final class WorldModel {
 
         return Entity.nearestEntity(ofType, pos);
     }
+
+
+    public boolean hasEntityWithin(Point center, Class<? extends Entity> entityType, int radius) {
+        for (Entity entity : this.entities) {
+            if (!entityType.isInstance(entity)) continue;
+            Point pos = entity.getPosition();
+            if (Math.abs(pos.x - center.x) <= radius && Math.abs(pos.y - center.y) <= radius) return true;
+        }
+        return false;
+    }
+
 
     public boolean isOccupied(Point pos) {
         return withinBounds(pos) && this.getOccupancyCell(pos) != null;

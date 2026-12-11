@@ -74,6 +74,10 @@ public final class VirtualWorld extends PApplet {
         if (entityOptional.isPresent()) {
             Entity entity = entityOptional.get();
             System.out.println(entity.getId() + ": " + entity.getClass());
+        } else {
+            Gas gas = new Gas(Gas.newId(), pressed, imageStore.getImageList(Gas.GAS_KEY));
+            world.tryAddEntity(gas);
+            gas.scheduleActions(scheduler, world, imageStore);
         }
 
     }

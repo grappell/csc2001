@@ -24,10 +24,9 @@ public abstract class Plant extends ActiveAnimatedEntity {
 
     public boolean transform(WorldModel world, EventScheduler scheduler, ImageStore imageStore) {
         if (this.health <= 0) {
+
             Entity stump = new Stump(Stump.STUMP_KEY + "_" + this.getId(), this.getPosition(), imageStore.getImageList(Stump.STUMP_KEY));
-
             world.removeEntity(scheduler, this);
-
             world.addEntity(stump);
 
             return true;

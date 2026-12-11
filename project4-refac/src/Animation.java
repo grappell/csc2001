@@ -9,7 +9,19 @@ public class Animation extends Action {
 
     @Override
     public void executeAction(EventScheduler scheduler) {
-        this.entity.nextImage();
+
+        boolean gasNearby =
+            entity instanceof Sapling
+            && world != null
+            && world.hasEntityWithin(
+                entity.getPosition(),
+                Gas.class,
+                Gas.GAS_EFFECT_RADIUS
+            );
+
+        if (!gasNearby) {
+            entity.nextImage();
+        }
 
         if (this.repeatCount != 1) {
             scheduler.scheduleEvent(this.entity, new Animation(this.entity, this.world, this.imageStore, Math.max(this.repeatCount - 1, 0)),
